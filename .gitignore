@@ -10,7 +10,6 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
-build-repo
 dev-dist
 .claude/settings.local.json
 *.local
