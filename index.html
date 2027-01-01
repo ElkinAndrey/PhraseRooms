@@ -16,8 +16,14 @@
     <script>
       // Задаёт тему до первой отрисовки, чтобы системные полоски взяли её цвет при запуске.
       ;(() => {
-        const room = (location.hash.match(/^#\/(love|jokes|adult)\b/) || [])[1] || 'home'
-        const colors = { home: '#8b5cf6', love: '#ff5c9a', jokes: '#c99400', adult: '#1a0d12' }
+        const room = (location.hash.match(/^#\/(love|jokes|adult|say)\b/) || [])[1] || 'home'
+        const colors = {
+          home: '#8b5cf6',
+          love: '#ff5c9a',
+          jokes: '#c99400',
+          adult: '#1a0d12',
+          say: '#16a37a',
+        }
         document.documentElement.dataset.theme = room
         document.querySelector('meta[name="theme-color"]').content = colors[room]
       })()
@@ -29,8 +35,8 @@
       href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-9SeYDGw1.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DFaLjzIa.css">
+    <script type="module" crossorigin src="./assets/index-BpxjuPUg.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CVREwHj6.css">
   <link rel="manifest" href="./manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head>
   <body>
     <div id="root"></div>
