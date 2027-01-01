@@ -1,5 +1,3 @@
-import { phrases } from '../data/phrases.ts'
-
 const STOP_WORDS = new Set(
   'тебя тебе тобой мой моя моё мои меня мне мной это что как когда даже ещё уже чем весь всей всего все всё для без чтобы только самый самая самое самые'
     .split(' ')
@@ -31,7 +29,7 @@ export function phrasesAreSimilar(a: string, b: string) {
   return stemsAreSimilar(stems(a), stems(b))
 }
 
-export function createPhrasePicker() {
+export function createPhrasePicker(phrases: string[]) {
   const signatures = new Map(phrases.map((phrase) => [phrase, stems(phrase)]))
   const isFresh = (phrase: string) =>
     recent.every((prev) => !stemsAreSimilar(signatures.get(phrase)!, signatures.get(prev)!))

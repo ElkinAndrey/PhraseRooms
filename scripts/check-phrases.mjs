@@ -1,6 +1,9 @@
+import { readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 
-const phrases = (await import(pathToFileURL('src/data/phrases.ts').href)).phrases
+const phrases = JSON.parse(
+  readFileSync(new URL('../src/data/phrases.json', import.meta.url), 'utf8'),
+)
 const { createPhrasePicker, phrasesAreSimilar } = await import(
   pathToFileURL('src/lib/createPhrasePicker.ts').href
 )
@@ -14,7 +17,7 @@ console.log(`Фраз: ${phrases.length}`)
 
 const WINDOW = 4
 const rounds = 30000
-const pick = createPhrasePicker()
+const pick = createPhrasePicker(phrases)
 const similarStreak = Array.from({ length: WINDOW }, () => 0)
 const repeats = { adjacent: 0, window: 0 }
 const randomAdjacent = Array.from({ length: WINDOW }, () => 0)

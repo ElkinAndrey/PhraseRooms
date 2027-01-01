@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { AnimationEvent } from 'react'
+import phrases from '../data/phrases.json'
 import { createPhrasePicker } from '../lib/createPhrasePicker.ts'
 import Background from '../components/background/Background.tsx'
 import PhraseCard from '../components/phrase-card/PhraseCard.tsx'
@@ -8,7 +9,7 @@ import './App.css'
 const SHOW_MS = 5000
 const NEXT_KEYS = new Set([' ', 'Enter', 'ArrowRight', 'ArrowDown', 'PageDown'])
 
-const pick = createPhrasePicker()
+const pick = createPhrasePicker(phrases)
 
 export default function App() {
   const [phrase, setPhrase] = useState(pick)

@@ -30,7 +30,7 @@
 - `src/components/background/` — свечение и летающие сердечки.
 - `src/components/phrase-card/` — карточка: заголовок, фраза, таймер, кнопка «Ещё фраза».
 - `src/components/divider/`, `src/components/heart-icon/` — разделитель из сердец и иконка сердца.
-- `src/data/phrases.ts` — все фразы одним списком простых строк.
+- `src/data/phrases.json` — все фразы одним JSON-списком строк.
 - `src/lib/createPhrasePicker.ts` — выбор следующей фразы.
 - `src/styles/index.css` — глобальные стили.
 - `vite.config.ts` — порт 3000, манифест PWA, кэширование Workbox.
@@ -41,7 +41,7 @@
 
 ## Фразы
 
-Все фразы лежат в `src/data/phrases.ts` обычными строками, без переменных и шаблонов. Новые фразы дописывайте туда же.
+Все фразы лежат в `src/data/phrases.json` — JSON-массив строк, без переменных и шаблонов. Новые фразы дописывайте туда же.
 
 Правила:
 
