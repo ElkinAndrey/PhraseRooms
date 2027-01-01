@@ -1,4 +1,8 @@
 import { handwritten } from './handwritten.ts'
+import { handwrittenFuture } from './handwritten-future.ts'
+import { handwrittenPlayful } from './handwritten-playful.ts'
+import { handwrittenPraise } from './handwritten-praise.ts'
+import { handwrittenTime } from './handwritten-time.ts'
 
 const vocatives = [
   'Любимая',
@@ -687,6 +691,10 @@ const used = new Set<string>()
 export const phrases: string[] = []
 for (const raw of [
   ...handwritten,
+  ...handwrittenTime,
+  ...handwrittenFuture,
+  ...handwrittenPraise,
+  ...handwrittenPlayful,
   ...withVocative,
   ...comparisons,
   ...whenThen,
