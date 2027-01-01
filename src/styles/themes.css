@@ -6,6 +6,7 @@
 }
 
 [data-theme='home'] {
+  --canvas: #dcc9fa;
   --bg:
     radial-gradient(circle at 15% 20%, #ead9fb 0, transparent 45%),
     radial-gradient(circle at 85% 80%, #e2ccf8 0, transparent 45%),
@@ -29,6 +30,7 @@
 }
 
 [data-theme='love'] {
+  --canvas: #ffb9d3;
   --bg:
     radial-gradient(circle at 15% 20%, #ffd1e1 0, transparent 45%),
     radial-gradient(circle at 85% 80%, #ffc2d9 0, transparent 45%),
@@ -52,6 +54,7 @@
 }
 
 [data-theme='jokes'] {
+  --canvas: #efd98a;
   --bg:
     radial-gradient(circle at 15% 20%, #fdf0b4 0, transparent 45%),
     radial-gradient(circle at 85% 80%, #f3dd8c 0, transparent 45%),
@@ -75,6 +78,7 @@
 }
 
 [data-theme='adult'] {
+  --canvas: #3a0f1e;
   --bg:
     radial-gradient(circle at 15% 20%, #4a0f22 0, transparent 45%),
     radial-gradient(circle at 85% 80%, #5a0c2b 0, transparent 45%),

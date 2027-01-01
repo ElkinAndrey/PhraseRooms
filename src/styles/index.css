@@ -4,6 +4,11 @@
   box-sizing: border-box;
 }
 
+html {
+  background: #dcc9fa;
+  background: var(--canvas);
+}
+
 body {
   margin: 0;
   font-family:
