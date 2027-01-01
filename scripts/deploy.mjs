@@ -1,11 +1,11 @@
 import { execFileSync } from 'node:child_process'
-import { rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const BRANCH = 'build'
 
-const run = (args, { cwd = process.cwd(), env = {} } = {}) =>
-  execFileSync('git', args, { cwd, encoding: 'utf8', env: { ...process.env, ...env } }).trim()
+const run = (args, env = {}) =>
+  execFileSync('git', args, { encoding: 'utf8', env: { ...process.env, ...env } }).trim()
 
 if (run(['status', '--porcelain'])) {
   console.error('Рабочее дерево должно быть чистым: закоммитьте изменения перед публикацией')
@@ -30,25 +30,24 @@ const readme = [
   '',
 ].join('\n')
 writeFileSync('dist/README.md', readme)
+copyFileSync('.gitignore', 'dist/.gitignore')
 
 run(['fetch', 'origin'])
 const hasBuildBranch = run(['ls-remote', '--heads', 'origin', BRANCH]) !== ''
 const parent = hasBuildBranch ? `origin/${BRANCH}` : null
 
 const index = join(run(['rev-parse', '--absolute-git-dir']), 'build-index')
-const staged = (cwd, args) => run(args, { cwd, env: { GIT_INDEX_FILE: index } })
-const cleanIndex = () => rmSync(index, { force: true })
+const staged = (args) => run(args, { GIT_INDEX_FILE: index })
 
 try {
-  staged('dist', ['read-tree', '--empty'])
-  staged('dist', ['add', '-A', '-f', '.'])
-  staged('.', ['add', '.gitignore'])
-  const tree = staged('dist', ['write-tree'])
+  staged(['read-tree', '--empty'])
+  staged(['add', '-A', '-f', 'dist'])
+  const tree = staged(['write-tree', '--prefix=dist/'])
   const parents = parent ? ['-p', parent] : []
   const buildCommit = run(['commit-tree', tree, ...parents, '-m', `Сборка ${commit} от ${date}`])
   run(['branch', '-f', BRANCH, buildCommit])
 } finally {
-  cleanIndex()
+  rmSync(index, { force: true })
 }
 
 run(['push', 'origin', BRANCH])
