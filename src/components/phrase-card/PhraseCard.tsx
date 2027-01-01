@@ -12,6 +12,7 @@ type PhraseCardProps = {
 }
 
 function phraseSize(phrase: string) {
+  if (phrase.includes('\n')) return 'phrase--dialog'
   if (phrase.length > 60) return 'phrase--tiny'
   if (phrase.length > 34) return 'phrase--small'
   if (phrase.length <= 24) return 'phrase--big'

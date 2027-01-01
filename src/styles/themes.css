@@ -77,6 +77,30 @@
   --theme-color: #c99400;
 }
 
+[data-theme='say'] {
+  --canvas: #b3e6cf;
+  --bg:
+    radial-gradient(circle at 15% 20%, #c9f0dd 0, transparent 45%),
+    radial-gradient(circle at 85% 80%, #b5e6cf 0, transparent 45%),
+    linear-gradient(160deg, #eefbf4 0%, #d3f2e2 50%, #b3e6cf 100%);
+  --glow-1: #7fd6b0;
+  --glow-2: #a9e6cc;
+  --glow-3: #fff3c4;
+  --accent: #16a37a;
+  --accent-2: #0e7d5e;
+  --accent-soft: #7fd6b0;
+  --ink: #0f3d2e;
+  --muted: rgba(15, 61, 46, 0.62);
+  --card: rgba(255, 255, 255, 0.6);
+  --card-line: rgba(14, 125, 94, 0.35);
+  --card-ring: rgba(255, 255, 255, 0.85);
+  --shadow: rgba(14, 125, 94, 0.4);
+  --heading-color: #0e7d5e;
+  --float: #34bd90;
+  --heading: 'Caveat', 'Segoe Script', cursive;
+  --theme-color: #16a37a;
+}
+
 [data-theme='adult'] {
   --canvas: #3a0f1e;
   --bg:

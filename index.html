@@ -16,8 +16,14 @@
     <script>
       // Задаёт тему до первой отрисовки, чтобы системные полоски взяли её цвет при запуске.
       ;(() => {
-        const room = (location.hash.match(/^#\/(love|jokes|adult)\b/) || [])[1] || 'home'
-        const colors = { home: '#8b5cf6', love: '#ff5c9a', jokes: '#c99400', adult: '#1a0d12' }
+        const room = (location.hash.match(/^#\/(love|jokes|adult|say)\b/) || [])[1] || 'home'
+        const colors = {
+          home: '#8b5cf6',
+          love: '#ff5c9a',
+          jokes: '#c99400',
+          adult: '#1a0d12',
+          say: '#16a37a',
+        }
         document.documentElement.dataset.theme = room
         document.querySelector('meta[name="theme-color"]').content = colors[room]
       })()

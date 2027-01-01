@@ -1,8 +1,9 @@
 import love from '../data/phrases/love.json' with { type: 'json' }
 import jokes from '../data/phrases/jokes.json' with { type: 'json' }
 import adult from '../data/phrases/adult.json' with { type: 'json' }
+import say from '../data/phrases/say.json' with { type: 'json' }
 
-export type Motif = 'heart' | 'bubble' | 'lips'
+export type Motif = 'heart' | 'bubble' | 'lips' | 'wink'
 
 export type Room = {
   id: string
@@ -57,6 +58,19 @@ export const rooms: Room[] = [
     showMs: 5000,
     maxLen: 100,
     adultsOnly: true,
+  },
+  {
+    id: 'say',
+    path: '/say',
+    title: 'Скажи…',
+    heading: 'Скажи…',
+    description: 'Поддёвки: скажи слово — и попался на глупую рифму',
+    buttonLabel: 'Ещё поддёвка',
+    motif: 'wink',
+    phrases: say,
+    showMs: 9000,
+    maxLen: 120,
+    adultsOnly: false,
   },
 ]
 
