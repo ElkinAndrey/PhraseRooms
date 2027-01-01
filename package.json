@@ -12,7 +12,8 @@
     "icons": "node scripts/make-icons.mjs",
     "preview": "vite preview",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "check:phrases": "node scripts/check-phrases.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",
