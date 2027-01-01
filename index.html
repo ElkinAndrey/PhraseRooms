@@ -13,6 +13,15 @@
     <meta name="apple-mobile-web-app-title" content="PhraseRooms" />
     <title>PhraseRooms</title>
     <link rel="icon" href="./favicons/home.svg" type="image/svg+xml" />
+    <script>
+      // Задаёт тему до первой отрисовки, чтобы системные полоски взяли её цвет при запуске.
+      ;(() => {
+        const room = (location.hash.match(/^#\/(love|jokes|adult)\b/) || [])[1] || 'home'
+        const colors = { home: '#8b5cf6', love: '#ff5c9a', jokes: '#c99400', adult: '#1a0d12' }
+        document.documentElement.dataset.theme = room
+        document.querySelector('meta[name="theme-color"]').content = colors[room]
+      })()
+    </script>
     <link rel="apple-touch-icon" href="./icons/icon-192.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,8 +29,8 @@
       href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-NSDaqM3R.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Dx3JUUx0.css">
+    <script type="module" crossorigin src="./assets/index-9SeYDGw1.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DFaLjzIa.css">
   <link rel="manifest" href="./manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head>
   <body>
     <div id="root"></div>
