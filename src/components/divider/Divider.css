@@ -1,0 +1,21 @@
+.card__divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: clamp(14px, 2.4vw, 24px) 0;
+}
+
+.card__divider-heart {
+  width: 12px;
+  height: 12px;
+  fill: var(--pink-300);
+}
+
+.card__divider-heart--big {
+  width: 18px;
+  height: 18px;
+  fill: var(--pink-500);
+  animation: beat 1.6s ease-in-out infinite;
+  transform-origin: center;
+}

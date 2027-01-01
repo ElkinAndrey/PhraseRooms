@@ -1,0 +1,23 @@
+.page {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: max(var(--pad), env(safe-area-inset-top)) max(var(--pad), env(safe-area-inset-right))
+    max(var(--pad), env(safe-area-inset-bottom)) max(var(--pad), env(safe-area-inset-left));
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 15% 20%, #ffd1e1 0, transparent 45%),
+    radial-gradient(circle at 85% 80%, #ffc2d9 0, transparent 45%),
+    linear-gradient(160deg, #ffe9f1 0%, #ffd6e6 50%, #ffb9d3 100%);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+  }
+}

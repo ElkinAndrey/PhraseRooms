@@ -1,3 +1,17 @@
+:root {
+  --pink-50: #fff1f5;
+  --pink-100: #ffe3ec;
+  --pink-300: #ff9ec0;
+  --pink-500: #ff5c9a;
+  --pink-700: #d63384;
+  --rose-900: #7a1f4c;
+  --ink: #5a1338;
+  --enter-ms: 1100ms;
+  --exit-ms: 700ms;
+  --show-ms: 5000ms;
+  --pad: clamp(10px, 1.6vw, 24px);
+}
+
 *,
 *::before,
 *::after {

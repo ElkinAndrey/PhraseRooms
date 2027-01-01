@@ -1,0 +1,88 @@
+.glow {
+  position: absolute;
+  z-index: -1;
+  width: 46vmax;
+  height: 46vmax;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.55;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+.glow--one {
+  top: -18vmax;
+  left: -12vmax;
+  background: #ff9cc6;
+}
+
+.glow--two {
+  right: -16vmax;
+  bottom: -20vmax;
+  background: #ffb3d1;
+  animation-delay: -6s;
+}
+
+.glow--three {
+  left: 28vw;
+  top: 30vh;
+  width: 30vmax;
+  height: 30vmax;
+  background: #fff0b8;
+  opacity: 0.35;
+  animation-delay: -12s;
+}
+
+@keyframes drift {
+  to {
+    transform: translate(6vmax, 5vmax) scale(1.12);
+  }
+}
+
+.hearts {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.heart {
+  position: absolute;
+  bottom: calc(-1 * var(--size) * 2);
+  left: var(--left);
+  color: var(--pink-500);
+  width: var(--size);
+  height: var(--size);
+  opacity: 0;
+  font-size: var(--size);
+  line-height: 1;
+  animation: float var(--duration) linear var(--delay) infinite;
+}
+
+.heart::before {
+  content: '♥';
+}
+
+@keyframes float {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(-12deg) scale(0.8);
+  }
+  8% {
+    opacity: var(--opacity);
+  }
+  85% {
+    opacity: var(--opacity);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--drift), calc(-100dvh - var(--size) * 3)) rotate(14deg) scale(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heart {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+  }
+}
