@@ -226,6 +226,34 @@
   }
 }
 
+@media (max-height: 560px) {
+  .card {
+    min-height: 0;
+    padding: 14px clamp(18px, 5vw, 40px);
+  }
+
+  .card__divider,
+  .card__hint {
+    display: none;
+  }
+
+  .phrase {
+    font-size: clamp(24px, 9vh, 40px);
+  }
+
+  .phrase--small {
+    font-size: clamp(20px, 7vh, 30px);
+  }
+
+  .phrase--big {
+    font-size: clamp(30px, 12vh, 52px);
+  }
+
+  .card__watermark {
+    width: clamp(200px, 70vh, 340px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .card__button svg,
   .phrase--in,
