@@ -3,11 +3,9 @@
   isolation: isolate;
   display: grid;
   place-items: center;
-  height: 100%;
+  min-height: 100svh;
   padding: max(var(--pad), env(safe-area-inset-top)) max(var(--pad), env(safe-area-inset-right))
     max(var(--pad), env(safe-area-inset-bottom)) max(var(--pad), env(safe-area-inset-left));
-  overflow: hidden;
-  background: var(--bg);
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -16,6 +14,7 @@
   flex-direction: column;
   justify-content: center;
   gap: 10px;
+  overflow: clip;
   cursor: pointer;
 }
 

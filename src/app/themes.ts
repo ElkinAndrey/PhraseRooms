@@ -11,7 +11,6 @@ export type Room = {
   heading: string
   description: string
   buttonLabel: string
-  forms: [string, string, string]
   motif: Motif
   phrases: string[]
   showMs: number
@@ -27,7 +26,6 @@ export const rooms: Room[] = [
     heading: 'Для самой любимой',
     description: 'Нежные фразы, которые сменяют друг друга каждые пять секунд',
     buttonLabel: 'Ещё фраза',
-    forms: ['фраза', 'фразы', 'фраз'],
     motif: 'heart',
     phrases: love,
     showMs: 5000,
@@ -41,7 +39,6 @@ export const rooms: Room[] = [
     heading: 'Несмешные анекдоты',
     description: 'Анекдоты, которые смешные тем, что они не смешные',
     buttonLabel: 'Ещё анекдот',
-    forms: ['анекдот', 'анекдота', 'анекдотов'],
     motif: 'bubble',
     phrases: jokes,
     showMs: 8000,
@@ -55,7 +52,6 @@ export const rooms: Room[] = [
     heading: 'Фразы из порнухи',
     description: 'Откровенные фразы из фильмов для взрослых',
     buttonLabel: 'Ещё фраза',
-    forms: ['фраза', 'фразы', 'фраз'],
     motif: 'lips',
     phrases: adult,
     showMs: 5000,

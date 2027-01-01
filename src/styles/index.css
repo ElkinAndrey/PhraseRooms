@@ -4,14 +4,6 @@
   box-sizing: border-box;
 }
 
-html,
-body,
-#root {
-  height: 100%;
-  overflow: hidden;
-  overscroll-behavior: none;
-}
-
 body {
   margin: 0;
   font-family:
@@ -21,7 +13,7 @@ body {
     Roboto,
     sans-serif;
   color: var(--ink);
-  background: var(--theme-color);
+  background: var(--bg) fixed;
   -webkit-font-smoothing: antialiased;
 }
 

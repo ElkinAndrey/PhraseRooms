@@ -4,14 +4,6 @@ import { AppIcon, RoomIcon } from '../components/room-icon/RoomIcon.tsx'
 import { useTheme } from '../lib/useTheme.ts'
 import './HomePage.css'
 
-function countLabel(count: number, one: string, few: string, many: string) {
-  const mod100 = count % 100
-  const mod10 = count % 10
-  const form =
-    mod100 >= 11 && mod100 <= 14 ? many : mod10 === 1 ? one : mod10 >= 2 && mod10 <= 4 ? few : many
-  return `${count} ${form}`
-}
-
 export default function HomePage() {
   useTheme('home', 'PhraseRooms')
 
@@ -40,9 +32,6 @@ export default function HomePage() {
                   {room.adultsOnly && <span className="room-card__badge">18+</span>}
                 </span>
                 <span className="room-card__description">{room.description}</span>
-                <span className="room-card__meta">
-                  {countLabel(room.phrases.length, ...room.forms)}
-                </span>
               </span>
             </Link>
           ))}
