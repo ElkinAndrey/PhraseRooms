@@ -6,7 +6,7 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   base: './',
   optimizeDeps: { entries: ['index.html'] },
-  server: { port: 3000, strictPort: true, watch: { ignored: ['**/build-repo/**'] } },
+  server: { port: 3000, strictPort: true },
   preview: { port: 3000, strictPort: true },
   plugins: [
     react(),
