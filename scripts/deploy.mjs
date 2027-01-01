@@ -22,7 +22,7 @@ const date = new Date().toLocaleString('ru-RU')
 const source = remote.replace(/\.git$/, '')
 
 const readme = [
-  '# Сборка LovingSite',
+  '# Сборка PhraseRooms',
   '',
   `Автоматическая сборка из коммита \`${commit}\` от ${date}.`,
   '',

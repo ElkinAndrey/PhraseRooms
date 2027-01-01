@@ -1,0 +1,98 @@
+:root {
+  --pad: clamp(10px, 1.6vw, 24px);
+  --enter-ms: 1100ms;
+  --exit-ms: 700ms;
+  --show-ms: 5000ms;
+}
+
+[data-theme='home'] {
+  --bg:
+    radial-gradient(circle at 15% 20%, #ead9fb 0, transparent 45%),
+    radial-gradient(circle at 85% 80%, #e2ccf8 0, transparent 45%),
+    linear-gradient(160deg, #f8f3fd 0%, #ecdef9 50%, #dcc9fa 100%);
+  --glow-1: #c9b2f5;
+  --glow-2: #e0c4f7;
+  --glow-3: #fff0c2;
+  --accent: #8b5cf6;
+  --accent-2: #6d3fe0;
+  --accent-soft: #c4abf8;
+  --ink: #3b2a5a;
+  --muted: rgba(59, 42, 90, 0.6);
+  --card: rgba(255, 255, 255, 0.6);
+  --card-line: rgba(109, 63, 224, 0.35);
+  --card-ring: rgba(255, 255, 255, 0.85);
+  --shadow: rgba(109, 63, 224, 0.4);
+  --heading-color: #6d3fe0;
+  --float: #a473f5;
+  --heading: 'Caveat', 'Segoe Script', cursive;
+  --theme-color: #8b5cf6;
+}
+
+[data-theme='love'] {
+  --bg:
+    radial-gradient(circle at 15% 20%, #ffd1e1 0, transparent 45%),
+    radial-gradient(circle at 85% 80%, #ffc2d9 0, transparent 45%),
+    linear-gradient(160deg, #ffe9f1 0%, #ffd6e6 50%, #ffb9d3 100%);
+  --glow-1: #ff9cc6;
+  --glow-2: #ffb3d1;
+  --glow-3: #fff0b8;
+  --accent: #ff5c9a;
+  --accent-2: #d63384;
+  --accent-soft: #ff9ec0;
+  --ink: #5a1338;
+  --muted: rgba(122, 31, 76, 0.6);
+  --card: rgba(255, 255, 255, 0.55);
+  --card-line: rgba(214, 51, 132, 0.35);
+  --card-ring: rgba(255, 255, 255, 0.8);
+  --shadow: rgba(214, 51, 132, 0.45);
+  --heading-color: #d63384;
+  --float: #ff5c9a;
+  --heading: 'Caveat', 'Segoe Script', cursive;
+  --theme-color: #ff5c9a;
+}
+
+[data-theme='jokes'] {
+  --bg:
+    radial-gradient(circle at 15% 20%, #fdf0b4 0, transparent 45%),
+    radial-gradient(circle at 85% 80%, #f3dd8c 0, transparent 45%),
+    linear-gradient(160deg, #fffbe6 0%, #f9edb9 50%, #efd98a 100%);
+  --glow-1: #f5d76e;
+  --glow-2: #fce9a0;
+  --glow-3: #d6e4f0;
+  --accent: #c99400;
+  --accent-2: #a87800;
+  --accent-soft: #f0d878;
+  --ink: #4a3b10;
+  --muted: rgba(74, 59, 16, 0.65);
+  --card: rgba(255, 253, 240, 0.66);
+  --card-line: rgba(168, 120, 0, 0.4);
+  --card-ring: rgba(255, 255, 255, 0.85);
+  --shadow: rgba(168, 120, 0, 0.4);
+  --heading-color: #a87800;
+  --float: #d9a400;
+  --heading: 'Courier New', 'Lucida Console', monospace;
+  --theme-color: #c99400;
+}
+
+[data-theme='adult'] {
+  --bg:
+    radial-gradient(circle at 15% 20%, #4a0f22 0, transparent 45%),
+    radial-gradient(circle at 85% 80%, #5a0c2b 0, transparent 45%),
+    linear-gradient(160deg, #1a0d12 0%, #2b0c19 50%, #3a0f1e 100%);
+  --glow-1: #a3123f;
+  --glow-2: #e0245e;
+  --glow-3: #ff6b93;
+  --accent: #e0245e;
+  --accent-2: #a3123f;
+  --accent-soft: #ff6b93;
+  --ink: #ffe4ec;
+  --muted: rgba(255, 228, 236, 0.62);
+  --card: rgba(255, 255, 255, 0.07);
+  --card-line: rgba(255, 228, 236, 0.28);
+  --card-ring: rgba(255, 228, 236, 0.18);
+  --shadow: rgba(0, 0, 0, 0.6);
+  --heading-color: #ff7aa2;
+  --float: #ff5c8a;
+  --heading: 'Caveat', 'Segoe Script', cursive;
+  --theme-color: #1a0d12;
+}

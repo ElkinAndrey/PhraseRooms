@@ -1,30 +1,33 @@
-import type { AnimationEvent } from 'react'
+import type { AnimationEvent, CSSProperties } from 'react'
+import type { Room } from '../../app/themes.ts'
 import { Divider } from '../divider/Divider.tsx'
-import { HeartIcon } from '../heart-icon/HeartIcon.tsx'
+import { RoomIcon } from '../room-icon/RoomIcon.tsx'
 import './PhraseCard.css'
 
 type PhraseCardProps = {
+  room: Room
   phrase: string
   leaving: boolean
   onAnimationEnd: (event: AnimationEvent<HTMLParagraphElement>) => void
 }
 
 function phraseSize(phrase: string) {
+  if (phrase.length > 60) return 'phrase--tiny'
   if (phrase.length > 34) return 'phrase--small'
   if (phrase.length <= 24) return 'phrase--big'
   return ''
 }
 
-export default function PhraseCard({ phrase, leaving, onAnimationEnd }: PhraseCardProps) {
+export default function PhraseCard({ room, phrase, leaving, onAnimationEnd }: PhraseCardProps) {
   return (
-    <section className="card">
+    <section className="card" style={{ '--show-ms': `${room.showMs}ms` } as CSSProperties}>
       <header className="card__top">
-        <p className="card__eyebrow">Для самой любимой</p>
+        <p className="card__eyebrow">{room.heading}</p>
       </header>
-      <Divider />
+      <Divider motif={room.motif} />
 
       <div className="card__stage">
-        <HeartIcon className="card__watermark" />
+        <RoomIcon motif={room.motif} className="card__watermark" />
         <p
           key={phrase}
           className={`phrase ${phraseSize(phrase)} ${leaving ? 'phrase--out' : 'phrase--in'}`}
@@ -35,7 +38,7 @@ export default function PhraseCard({ phrase, leaving, onAnimationEnd }: PhraseCa
         </p>
       </div>
 
-      <Divider />
+      <Divider motif={room.motif} />
 
       <div className="card__timer" aria-hidden="true">
         <span
@@ -46,8 +49,8 @@ export default function PhraseCard({ phrase, leaving, onAnimationEnd }: PhraseCa
 
       <div className="card__bottom">
         <button className="card__button" type="button">
-          <HeartIcon />
-          Ещё фраза
+          <RoomIcon motif={room.motif} />
+          {room.buttonLabel}
         </button>
         <span className="card__hint">или нажми в любом месте</span>
       </div>

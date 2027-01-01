@@ -1,8 +1,10 @@
 import { useMemo } from 'react'
 import type { CSSProperties } from 'react'
+import type { Motif } from '../../app/themes.ts'
+import { RoomIcon } from '../room-icon/RoomIcon.tsx'
 import './Background.css'
 
-type Heart = {
+type Floater = {
   id: number
   left: number
   size: number
@@ -12,7 +14,7 @@ type Heart = {
   opacity: number
 }
 
-function makeHearts(count: number): Heart[] {
+function makeFloaters(count: number): Floater[] {
   return Array.from({ length: count }, (_, id) => ({
     id,
     left: Math.random() * 100,
@@ -24,8 +26,8 @@ function makeHearts(count: number): Heart[] {
   }))
 }
 
-export default function Background() {
-  const hearts = useMemo(() => makeHearts(28), [])
+export default function Background({ motif, count = 28 }: { motif: Motif; count?: number }) {
+  const floaters = useMemo(() => makeFloaters(count), [count])
 
   return (
     <>
@@ -33,19 +35,20 @@ export default function Background() {
       <div className="glow glow--two" />
       <div className="glow glow--three" />
 
-      <div className="hearts" aria-hidden="true">
-        {hearts.map((h) => (
-          <span
-            key={h.id}
-            className="heart"
+      <div className="floaters" aria-hidden="true">
+        {floaters.map((f) => (
+          <RoomIcon
+            key={f.id}
+            motif={motif}
+            className="floater"
             style={
               {
-                '--left': `${h.left}%`,
-                '--size': `${h.size}px`,
-                '--duration': `${h.duration}s`,
-                '--delay': `${h.delay}s`,
-                '--drift': `${h.drift}px`,
-                '--opacity': h.opacity,
+                '--left': `${f.left}%`,
+                '--size': `${f.size}px`,
+                '--duration': `${f.duration}s`,
+                '--delay': `${f.delay}s`,
+                '--drift': `${f.drift}px`,
+                '--opacity': f.opacity,
               } as CSSProperties
             }
           />

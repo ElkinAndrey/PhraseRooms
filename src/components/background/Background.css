@@ -12,13 +12,13 @@
 .glow--one {
   top: -18vmax;
   left: -12vmax;
-  background: #ff9cc6;
+  background: var(--glow-1);
 }
 
 .glow--two {
   right: -16vmax;
   bottom: -20vmax;
-  background: #ffb3d1;
+  background: var(--glow-2);
   animation-delay: -6s;
 }
 
@@ -27,7 +27,7 @@
   top: 30vh;
   width: 30vmax;
   height: 30vmax;
-  background: #fff0b8;
+  background: var(--glow-3);
   opacity: 0.35;
   animation-delay: -12s;
 }
@@ -38,7 +38,7 @@
   }
 }
 
-.hearts {
+.floaters {
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -46,21 +46,15 @@
   overflow: hidden;
 }
 
-.heart {
+.floater {
   position: absolute;
   bottom: calc(-1 * var(--size) * 2);
   left: var(--left);
-  color: var(--pink-500);
   width: var(--size);
   height: var(--size);
+  fill: var(--float);
   opacity: 0;
-  font-size: var(--size);
-  line-height: 1;
   animation: float var(--duration) linear var(--delay) infinite;
-}
-
-.heart::before {
-  content: '♥';
 }
 
 @keyframes float {
@@ -81,7 +75,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .heart {
+  .glow,
+  .floater {
     animation-duration: 0.01ms;
     animation-iteration-count: 1;
   }

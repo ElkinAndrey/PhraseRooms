@@ -6,16 +6,16 @@
   margin: clamp(14px, 2.4vw, 24px) 0;
 }
 
-.card__divider-heart {
+.card__divider-icon {
   width: 12px;
   height: 12px;
-  fill: var(--pink-300);
+  fill: var(--accent-soft);
 }
 
-.card__divider-heart--big {
+.card__divider-icon--big {
   width: 18px;
   height: 18px;
-  fill: var(--pink-500);
+  fill: var(--accent);
   animation: beat 1.6s ease-in-out infinite;
   transform-origin: center;
 }

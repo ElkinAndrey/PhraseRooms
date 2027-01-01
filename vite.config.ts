@@ -2,7 +2,7 @@ import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig } from 'vite'
 
-const APP_PATH = '/LovingSite/'
+const APP_PATH = '/PhraseRooms/'
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -14,15 +14,15 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg'],
+      includeAssets: ['favicon.svg', 'favicons/*.svg'],
       manifest: {
         id: APP_PATH,
-        name: 'Я тебя люблю',
-        short_name: 'Люблю',
-        description: 'Фразы для самой любимой',
+        name: 'PhraseRooms',
+        short_name: 'PhraseRooms',
+        description: 'Комнаты с фразами: признания в любви, несмешные анекдоты, фразы 18+',
         lang: 'ru',
-        background_color: '#ffb9d3',
-        theme_color: '#ff5c9a',
+        background_color: '#e9dcf9',
+        theme_color: '#8b5cf6',
         display: 'standalone',
         start_url: APP_PATH,
         scope: APP_PATH,
