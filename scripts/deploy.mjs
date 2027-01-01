@@ -65,11 +65,12 @@ function syncLocalBranch() {
   const hasLocalBranch = run('git', ['branch', '--list', BRANCH]) !== ''
   const isCurrent = run('git', ['branch', '--show-current']) === BRANCH
   if (!hasLocalBranch || isCurrent) return
-  const diverged = spawnSync('git', ['merge-base', '--is-ancestor', BRANCH, `origin/${BRANCH}`]).status !== 0
+  const diverged =
+    spawnSync('git', ['merge-base', '--is-ancestor', BRANCH, `origin/${BRANCH}`]).status !== 0
   if (diverged) {
     console.log(`Локальная ветка ${BRANCH} расходится с origin/${BRANCH} — сверьте её вручную`)
     return
   }
-  run('git', ['branch', '-f', BRANCH, `origin/${BRANCH}`)
+  run('git', ['branch', '-f', BRANCH, `origin/${BRANCH}`])
   console.log(`Локальная ветка ${BRANCH} обновлена`)
 }

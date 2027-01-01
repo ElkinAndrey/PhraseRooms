@@ -156,18 +156,6 @@
   letter-spacing: 0.02em;
 }
 
-.card__count {
-  flex-shrink: 0;
-  padding: 5px 10px;
-  border: 1px solid rgba(214, 51, 132, 0.3);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.6);
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-  color: var(--pink-700);
-}
-
 .card__stage {
   position: relative;
   display: grid;

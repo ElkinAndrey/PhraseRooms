@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { AnimationEvent, CSSProperties } from 'react'
 import './App.css'
-import { createPhrasePicker, phrases } from './phrases.ts'
+import { createPhrasePicker } from './phrases.ts'
 
 const SHOW_MS = 5000
 
@@ -104,9 +104,6 @@ export default function App() {
       <section className="card">
         <header className="card__top">
           <p className="card__eyebrow">Для самой любимой</p>
-          <span className="card__count">
-            № {phrases.indexOf(phrase) + 1} из {phrases.length}
-          </span>
         </header>
         <Divider />
 
