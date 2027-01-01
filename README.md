@@ -1,5 +1,5 @@
-# Сборка LovingSite
+# Сборка PhraseRooms
 
-Автоматическая сборка из коммита `2571ec9` от 01.01.2027, 21:44:23.
+Автоматическая сборка из коммита `bd84d08` от 01.01.2027, 22:10:43.
 
-Исходный код: https://github.com/ElkinAndrey/LovingSite/tree/master
+Исходный код: https://github.com/ElkinAndrey/PhraseRooms/tree/master
