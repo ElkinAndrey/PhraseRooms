@@ -41,7 +41,7 @@ const cleanIndex = () => rmSync(index, { force: true })
 
 try {
   staged('dist', ['read-tree', '--empty'])
-  staged('dist', ['add', '-A', '.'])
+  staged('dist', ['add', '-A', '-f', '.'])
   staged('.', ['add', '.gitignore'])
   const tree = staged('dist', ['write-tree'])
   const parents = parent ? ['-p', parent] : []
