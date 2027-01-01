@@ -1,11 +1,17 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { AnimationEvent, CSSProperties } from 'react'
 import './App.css'
-import { createPhrasePicker } from './phrases.ts'
+import { createPhrasePicker, phrases } from './phrases.ts'
 
 const SHOW_MS = 5000
 
 const pick = createPhrasePicker()
+
+function phraseSize(phrase: string) {
+  if (phrase.length > 34) return 'phrase--small'
+  if (phrase.length <= 24) return 'phrase--big'
+  return ''
+}
 
 type Heart = {
   id: number
@@ -27,6 +33,24 @@ function makeHearts(count: number): Heart[] {
     drift: -80 + Math.random() * 160,
     opacity: 0.25 + Math.random() * 0.5,
   }))
+}
+
+function HeartIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <path d="M16 28S3 20.3 3 11.2C3 6.7 6.6 3.5 10.5 3.5c2.3 0 4.3 1 5.5 2.8 1.2-1.8 3.2-2.8 5.5-2.8 3.9 0 7.5 3.2 7.5 7.7C29 20.3 16 28 16 28z" />
+    </svg>
+  )
+}
+
+function Divider() {
+  return (
+    <div className="card__divider" aria-hidden="true">
+      <HeartIcon className="card__divider-heart" />
+      <HeartIcon className="card__divider-heart card__divider-heart--big" />
+      <HeartIcon className="card__divider-heart" />
+    </div>
+  )
 }
 
 export default function App() {
@@ -78,14 +102,19 @@ export default function App() {
       </div>
 
       <section className="card">
-        <p className="card__eyebrow">Для самой любимой</p>
+        <header className="card__top">
+          <p className="card__eyebrow">Для самой любимой</p>
+          <span className="card__count">
+            № {phrases.indexOf(phrase) + 1} из {phrases.length}
+          </span>
+        </header>
+        <Divider />
 
         <div className="card__stage">
+          <HeartIcon className="card__watermark" />
           <p
             key={phrase}
-            className={`phrase ${phrase.length > 34 ? 'phrase--small' : ''} ${
-              leaving ? 'phrase--out' : 'phrase--in'
-            }`}
+            className={`phrase ${phraseSize(phrase)} ${leaving ? 'phrase--out' : 'phrase--in'}`}
             aria-live="polite"
             onAnimationEnd={handleAnimationEnd}
           >
@@ -93,11 +122,21 @@ export default function App() {
           </p>
         </div>
 
+        <Divider />
+
+        <div className="card__timer" aria-hidden="true">
+          <span
+            key={phrase}
+            className={`card__timer-line ${leaving ? 'card__timer-line--out' : ''}`}
+          />
+        </div>
+
         <div className="card__bottom">
-          <span className="card__hint">Нажми в любом месте</span>
-          <svg className="card__heart" viewBox="0 0 32 32" aria-hidden="true">
-            <path d="M16 28S3 20.3 3 11.2C3 6.7 6.6 3.5 10.5 3.5c2.3 0 4.3 1 5.5 2.8 1.2-1.8 3.2-2.8 5.5-2.8 3.9 0 7.5 3.2 7.5 7.7C29 20.3 16 28 16 28z" />
-          </svg>
+          <button className="card__button" type="button">
+            <HeartIcon />
+            Ещё фраза
+          </button>
+          <span className="card__hint">или нажми в любом месте</span>
         </div>
       </section>
     </main>
